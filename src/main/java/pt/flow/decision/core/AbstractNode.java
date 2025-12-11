@@ -3,7 +3,7 @@ package pt.flow.decision.core;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Collections;
+import java.util.List;
 
 /**
  * This abstract class is the basic structure of a node: <br>
@@ -48,6 +48,6 @@ public abstract class AbstractNode<ANSWER_TYPE, CONTEXT_TYPE> implements INode<C
     }
 
     public void print(int level) {
-        System.out.println(String.join("|", Collections.nCopies(level, "\t")) + "└ " + getName());
+        System.out.println(String.join("|", List.of("\t".repeat(level))) + "└ " + getName());
     }
 }

@@ -14,13 +14,13 @@ public class FluentCreationWorkbench {
     @Test
     public void dummy() {
 
-        LeafNode<Long> printResult = LeafNode.<Long>create("print")
+        var printResult = LeafNode.<Long>create("print")
                 .setLogic(context -> {
                     LOG.info(context.toString());
                     return null;
                 });
 
-        DecisionNode<Boolean, Long> node = DecisionNode.<Boolean, Long>create("checkValue")
+        var node = DecisionNode.<Boolean, Long>create("checkValue")
                 .setLogic(context -> context > 0L)
                 .link(Boolean.TRUE, printResult)
                 .link(Boolean.FALSE, printResult);

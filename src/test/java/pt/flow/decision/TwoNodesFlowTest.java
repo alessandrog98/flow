@@ -17,7 +17,7 @@ public class TwoNodesFlowTest {
 
         // NODE declaration
         start = new DecisionNode<>("start_node_name");
-        DecisionNode<Boolean, Boolean> end = new DecisionNode<>("end_node_name");
+        var end = new DecisionNode<Boolean, Boolean>("end_node_name");
 
         // START NODE - start node :: rock on
         // for the purpose of this test I will link the start node to the end node on both options (true and false)

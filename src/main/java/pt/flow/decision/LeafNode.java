@@ -3,7 +3,7 @@ package pt.flow.decision;
 import pt.flow.decision.core.AbstractNode;
 import pt.flow.decision.core.ICommand;
 
-import java.util.Collections;
+import java.util.List;
 
 /**
  * Specific implementation of a note that ends a flow. Its jump function does
@@ -38,7 +38,7 @@ public class LeafNode<CONTEXT_TYPE> extends AbstractNode<Void, CONTEXT_TYPE> {
 
     @Override
     public void print(int level) {
-        String prefix = String.join("|", Collections.nCopies(level, "\t")) + "└ ";
+        String prefix = String.join("|", List.of("\t".repeat(level))) + "└ ";
         System.out.println(prefix + getName());
     }
 }

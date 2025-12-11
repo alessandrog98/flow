@@ -24,56 +24,40 @@ public class FlowWorkbench {
         LeafNode<AbstractContext> terminal_node = new LeafNode<>("terminal_node_name");
 
         // /DECISION NODE1 - start node :: rock on
-        node1.setLogic(new ICommand<String, AbstractContext>() {
-
-            @Override
-            public String execute(AbstractContext context) {
-                boolean calc = new Random(System.nanoTime()).nextBoolean();
-                LOG.info("**node1_decision_process**: " + calc);
-                return calc ? "ans_node2" : "ans_node3";
-            }
+        node1.setLogic(context -> {
+            boolean calc = new Random(System.nanoTime()).nextBoolean();
+            LOG.info("**node1_decision_process**: " + calc);
+            return calc ? "ans_node2" : "ans_node3";
         });
         node1.link("ans_node2", node2);
         node1.link("ans_node3", node3);
 
         // /DECISION NODE2 - final node :: no decision/ //
-        node2.setLogic(new ICommand<Integer, AbstractContext>() {
-
-            @Override
-            public Integer execute(AbstractContext context) {
-                LOG.info("**node2_decision_process**");
-                return 0;
-            }
+        node2.setLogic(context -> {
+            LOG.info("**node2_decision_process**");
+            return 0;
         });
         node2.link(0, a_new_node);
 
         // /DECISION NODE3 - bridge node :: ?/ //
-        node3.setLogic(new ICommand<Boolean, AbstractContext>() {
-
-            @Override
-            public Boolean execute(AbstractContext context) {
-                LOG.info("**node3_decision_process**");
-                return true;
-            }
+        node3.setLogic(context -> {
+            LOG.info("**node3_decision_process**");
+            return true;
         });
         node3.link(true, node2);
 
         // /A NEW NODE/ //
-        a_new_node.setLogic(new ICommand<Long, AbstractContext>() {
-
-            @Override
-            public Long execute(AbstractContext context) {
-                Long lng = System.nanoTime() % 4L + 1;
-                LOG.info("**a_new_node_decision_process** l: " + lng);
-                switch (lng.intValue()) {
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                        return lng;
-                    default:
-                        return null;
-                }
+        a_new_node.setLogic(context -> {
+            Long lng = System.nanoTime() % 4L + 1;
+            LOG.info("**a_new_node_decision_process** l: " + lng);
+            switch (lng.intValue()) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                    return lng;
+                default:
+                    return null;
             }
         });
         a_new_node.link(1L, node1);
@@ -82,12 +66,9 @@ public class FlowWorkbench {
         a_new_node.link(4L, terminal_node);
 
         // /TERMINAL NODE/ //
-        terminal_node.setLogic(new ICommand<Void, AbstractContext>() {
-            @Override
-            public Void execute(AbstractContext context) {
-                LOG.info("**terminal_node_decision_process**");
-                return null;
-            }
+        terminal_node.setLogic(context -> {
+            LOG.info("**terminal_node_decision_process**");
+            return null;
         });
 
         // kickoff 1 //

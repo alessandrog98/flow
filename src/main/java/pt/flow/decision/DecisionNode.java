@@ -64,7 +64,7 @@ public class DecisionNode<ANSWER_TYPE, CONTEXT_TYPE> extends AbstractNode<ANSWER
 
     @Override
     public void print(int level) {
-        String prefix = String.join("|", Collections.nCopies(level, "\t")) + "└ ";
+        var prefix = String.join("|", Collections.nCopies(level, "\t")) + "└ ";
         System.out.println(prefix + getName());
 
         ++level;

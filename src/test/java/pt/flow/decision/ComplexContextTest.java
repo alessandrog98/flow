@@ -14,15 +14,15 @@ public class ComplexContextTest {
     public void arrayOfAtomicLongs() {
         LOG.info("arrayOfAtomicLongs");
 
-        AtomicLong atomicLongA = new AtomicLong();
-        AtomicLong atomicLongB = new AtomicLong();
-        AtomicLong atomicLongC = new AtomicLong();
+        var atomicLongA = new AtomicLong();
+        var atomicLongB = new AtomicLong();
+        var atomicLongC = new AtomicLong();
 
         // NODE declaration
-        DecisionNode<Boolean, AtomicLong[]> start = new DecisionNode<>("start_node_name");
+        var start = new DecisionNode<Boolean, AtomicLong[]>("start_node_name");
 
         // END NODE A - final node :: no decision/ //
-        LeafNode<AtomicLong[]> end_node_A = new LeafNode<>("end_node_A_name");
+        var end_node_A = new LeafNode<AtomicLong[]>("end_node_A_name");
         end_node_A.setLogic(context -> {
             int i = 0;
             for (AtomicLong al : context) {
@@ -31,7 +31,7 @@ public class ComplexContextTest {
             return null;
         });
         // END NODE B - fluent style - final node :: no decision/ //
-        LeafNode<AtomicLong[]> end_node_B = LeafNode.<AtomicLong[]>create("end_node_B_name")
+        var end_node_B = LeafNode.<AtomicLong[]>create("end_node_B_name")
                 .setLogic(context -> {
                     int i = 0;
                     for (AtomicLong al : context) {

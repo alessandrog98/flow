@@ -8,3 +8,4 @@ package pt.flow.decision.core;
 public abstract class AbstractContext {
 
 }
+

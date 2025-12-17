@@ -75,3 +75,4 @@ public class DecisionNode<ANSWER_TYPE, CONTEXT_TYPE> extends AbstractNode<ANSWER
         }
     }
 }
+

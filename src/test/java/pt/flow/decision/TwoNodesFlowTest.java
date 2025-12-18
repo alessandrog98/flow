@@ -7,7 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class TwoNodesFlowTest {
-    private static final Logger LOG = LoggerFactory.getLogger(ComplexContextTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TwoNodesFlowTest.class);
 
     private static DecisionNode<Boolean, Boolean> start;
 

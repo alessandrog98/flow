@@ -11,3 +11,4 @@ package pt.flow.decision.core;
 public interface INode<CONTEXT_TYPE> {
     CONTEXT_TYPE jump(CONTEXT_TYPE context);
 }
+

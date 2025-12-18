@@ -42,3 +42,4 @@ public class LeafNode<CONTEXT_TYPE> extends AbstractNode<Void, CONTEXT_TYPE> {
         System.out.println(prefix + getName());
     }
 }
+

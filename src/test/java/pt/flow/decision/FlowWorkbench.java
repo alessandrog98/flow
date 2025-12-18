@@ -12,7 +12,7 @@ import java.util.Random;
  * Not really a test case - used it to develop the lib and try out some graphs
  */
 public class FlowWorkbench {
-    private static final Logger LOG = LoggerFactory.getLogger(ComplexContextTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(FlowWorkbench.class);
 
     @Test
     public void dummy() {

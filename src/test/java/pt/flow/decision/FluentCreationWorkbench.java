@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
  * Not really a test case - used it to develop the lib and try out some graphs
  */
 public class FluentCreationWorkbench {
-    private static final Logger LOG = LoggerFactory.getLogger(ComplexContextTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(FluentCreationWorkbench.class);
 
     @Test
     public void dummy() {
@@ -30,3 +30,4 @@ public class FluentCreationWorkbench {
 
 
 }
+

@@ -51,3 +51,4 @@ public abstract class AbstractNode<ANSWER_TYPE, CONTEXT_TYPE> implements INode<C
         System.out.println(String.join("|", Collections.nCopies(level, "\t")) + "└ " + getName());
     }
 }
+

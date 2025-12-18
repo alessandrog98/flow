@@ -10,7 +10,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 public class SimpleFlowTest {
-    private static final Logger LOG = LoggerFactory.getLogger(ComplexContextTest.class);
+    private static final Logger LOG = LoggerFactory.getLogger(SimpleFlowTest.class);
 
     private void testMultipleParameters(Object... a) {
 

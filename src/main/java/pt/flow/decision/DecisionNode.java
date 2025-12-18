@@ -64,14 +64,15 @@ public class DecisionNode<ANSWER_TYPE, CONTEXT_TYPE> extends AbstractNode<ANSWER
 
     @Override
     public void print(int level) {
-        String prefix = String.join("|", Collections.nCopies(level, "\t")) + "└ ";
+        String prefix = String.join("\t", Collections.nCopies(level, "")) + "└ ";
         System.out.println(prefix + getName());
 
         ++level;
-        prefix = String.join("|", Collections.nCopies(level, "\t")) + "├ ";
+        prefix = String.join("\t", Collections.nCopies(level, "")) + "├ ";
         for (ANSWER_TYPE key : links.keySet()) {
             System.out.println(prefix + "If response (" + key.getClass().getSimpleName() + ") is  " + key.toString());
             links.get(key).print(level + 1);
         }
     }
 }
+

@@ -12,3 +12,4 @@ package pt.flow.decision.core;
 public interface ICommand<ANSWER_TYPE, CONTEXT_TYPE> {
     ANSWER_TYPE execute(CONTEXT_TYPE context);
 }
+
